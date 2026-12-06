@@ -27,10 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $stmt->execute([$email]);
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($user && password_verify($password, $user['password_hash'])) {
-
-                if ($user['role'] === 'student') {
+if ($user && password_verify($password, $user['password_hash'])) {
+                if (in_array($user['role'], ['student', 'organiser'], true)) {
 
                     session_regenerate_id(true);
 
@@ -40,11 +38,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['role'] = $user['role'];
                     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-                    header('Location: student-dashboard.php');
+                    if ($user['role'] === 'organiser') {
+    header('Location: organiser-dashboard.php');
+} else {
+    header('Location: student-dashboard.php');
+}
                     exit;
 
                 } else {
-                    $error = 'This login currently supports student accounts only.';
+                    $error = 'This account role is not currently supported.';
                 }
 
             } else {
