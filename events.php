@@ -230,7 +230,14 @@ function escape($value) {
             <?php if (($_SESSION['role'] ?? '') === 'student'): ?>
                 <a href="student-dashboard.php">Dashboard</a>
             <?php endif; ?>
-            <a href="logout.php">Logout</a>
+            <form action="logout.php" method="POST" style="display:inline; margin:0;">
+    <input type="hidden" name="csrf_token"
+        value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+
+    <button type="submit" style="background:none; border:none; color:inherit; font:inherit; cursor:pointer; padding:0;">
+        Logout
+    </button>
+</form>
         <?php else: ?>
             <a href="login.php">Login</a>
             <a href="register.php">Register</a>
@@ -244,7 +251,29 @@ function escape($value) {
 </section>
 
 <main class="container">
+<?php if (!empty($_SESSION['booking_success'])): ?>
 
+    <div style="background:#d1fae5; color:#065f46; padding:15px; border-radius:8px; margin-bottom:20px;">
+
+        <?= htmlspecialchars($_SESSION['booking_success']) ?>
+
+    </div>
+
+    <?php unset($_SESSION['booking_success']); ?>
+
+<?php endif; ?>
+
+<?php if (!empty($_SESSION['booking_error'])): ?>
+
+    <div style="background:#fee2e2; color:#991b1b; padding:15px; border-radius:8px; margin-bottom:20px;">
+
+        <?= htmlspecialchars($_SESSION['booking_error']) ?>
+
+    </div>
+
+    <?php unset($_SESSION['booking_error']); ?>
+
+<?php endif; ?>
     <form method="GET" action="events.php"
           class="search-form">
 
@@ -325,9 +354,30 @@ function escape($value) {
                         <?= (int) $event['capacity'] ?>
                     </p>
 
-                    <button class="booking-btn" disabled>
-                        Booking Coming Soon
-                    </button>
+                   <?php if (!empty($_SESSION['user_id']) &&
+          ($_SESSION['role'] ?? '') === 'student'): ?>
+
+    <form action="book-event.php" method="POST">
+
+        <input type="hidden" name="event_id"
+               value="<?= (int) $event['event_id'] ?>">
+
+        <input type="hidden" name="csrf_token"
+               value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+
+        <button type="submit" class="booking-btn">
+            Book Now
+        </button>
+
+    </form>
+
+<?php else: ?>
+
+    <a href="login.php" class="booking-btn">
+        Login to Book
+    </a>
+
+<?php endif; ?>
 
                 </article>
 

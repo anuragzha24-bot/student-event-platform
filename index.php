@@ -13,7 +13,7 @@
 
         <nav aria-label="Main navigation">
             <a href="index.php">Home</a>
-            <a href="#events">Events</a>
+            <a href="events.php">Events</a>
             <a href="#about">About</a>
             <a href="login.php">Login</a>
             <a href="register.php" class="register-btn">Register</a>
