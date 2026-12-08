@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$email]);
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
 if ($user && password_verify($password, $user['password_hash'])) {
-                if (in_array($user['role'], ['student', 'organiser'], true)) {
+                if (in_array($user['role'], ['student', 'organiser', 'admin'], true)) {
 
                     session_regenerate_id(true);
 
@@ -38,7 +38,9 @@ if ($user && password_verify($password, $user['password_hash'])) {
                     $_SESSION['role'] = $user['role'];
                     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-                    if ($user['role'] === 'organiser') {
+                    if ($user['role'] === 'admin') {
+    header('Location: admin-dashboard.php');
+} elseif ($user['role'] === 'organiser') {
     header('Location: organiser-dashboard.php');
 } else {
     header('Location: student-dashboard.php');
