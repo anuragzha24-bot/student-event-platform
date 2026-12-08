@@ -113,14 +113,14 @@ header('Cache-Control: no-store');
             <h2>Explore Events</h2>
             <p>Discover upcoming university events.</p>
             <br>
-            <a href="index.php#events">View Events</a>
+            <a href="events.php">View Events</a>
         </div>
 
         <div class="dashboard-card">
             <h2>My Bookings</h2>
             <p>Manage your event registrations.</p>
             <br>
-            <p>Coming soon</p>
+           <a href="my-bookings.php">View My Bookings</a>
         </div>
 
         <div class="dashboard-card">
